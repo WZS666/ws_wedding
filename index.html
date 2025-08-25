@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>《WS婚禮任務·火之國特別篇》</title>
+  <style>
+    body, html {
+      margin: 0;
+      padding: 0;
+      height: 100%;
+      font-family: 'Noto Serif JP', serif;
+    }
+
+    .background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: url('image/bg.png') no-repeat center center/cover;
+      filter: blur(6px);
+      z-index: -1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.35);
+    }
+
+    .countdown-container {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      text-align: center;
+      max-width: 95%;
+    }
+
+    /* 卷軸主體 */
+    .scroll {
+      display: inline-block;
+      background: rgba(222, 184, 135, 0.7); /* 原本的 #DEB887 改成透明版本 */
+      border: 3px solid #4b2e2e;
+      border-left: none;
+      border-right: none;
+      padding: 40px 50px 30px 50px;
+      position: relative;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.5);
+      backdrop-filter: blur(6px); /* 卷軸半透明時讓透出效果更柔和 */
+    }
+
+    /* 卷軸上下木軸 */
+    .scroll::before, .scroll::after {
+      content: "";
+      position: absolute;
+      left: -20px;
+      right: -20px;
+      height: 28px;
+      background: rgba(107, 58, 42, 0.6); /* 原本木色加透明度 */
+      border: 2px solid rgba(62, 29, 20, 0.5); /* 深色邊框也透明 */
+      border-radius: 14px;
+      backdrop-filter: blur(4px); /* 讓透出的背景柔化 */
+    }
+
+    .scroll::before { top: -38px; }
+    .scroll::after { bottom: -38px; }
+
+    .scroll h1 {
+      margin-top: -10px; /* 往上推 */
+      margin-bottom: 15px;
+      font-size: 2rem;
+      color: #B22222;
+      text-shadow: 1px 1px 1px #000000;
+    }
+
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* 倒計時框 */
+    .time-box {
+      background: rgba(245, 222, 179, 0.5); /* 半透明淺米色 */
+      border: 1px solid rgba(123, 17, 19, 0.2);
+      padding: 15px;
+      border-radius: 6px;
+      min-width: 80px;
+      backdrop-filter: blur(3px);
+    }
+
+    /* 倒計時文字 */
+    .time-box span {
+      display: block;
+      font-size: 1.8rem;
+      font-weight: bold;
+      color: rgba(62, 29, 20, 0.8); /* 半透明墨色 */
+    }
+
+    .time-box small {
+      display: block;
+      font-size: 0.9rem;
+      color: rgba(123, 17, 19, 0.75);
+    }
+
+    .inline-img {
+      width: 80px;          /* 調整圖片大小 */
+      height: auto;         /* 高度自動保持比例 */
+      vertical-align: middle; /* 垂直置中對齊文字 */
+      margin: 0 0px;        /* 文字和圖片間距 */
+    }
+
+
+    @media (max-width: 600px) {
+      .scroll {
+        padding: 25px;
+      }
+      .scroll h1 {
+        font-size: 1.4rem;
+      }
+      .time-box {
+        min-width: 65px;
+        padding: 10px;
+      }
+      .time-box span {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="background"></div>
+  <div class="overlay"></div>
+  <div class="countdown-container">
+    <div class="scroll">
+      <h1>WS婚禮任務
+      <img src="image/HOKAGE.png" alt="icon" class="inline-img">
+      火之國特別篇</h1>
+      <div class="countdown">
+        <div class="time-box"><span id="days">0</span><small>日</small></div>
+        <div class="time-box"><span id="hours">0</span><small>時</small></div>
+        <div class="time-box"><span id="minutes">0</span><small>分</small></div>
+        <div class="time-box"><span id="seconds">0</span><small>秒</small></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 設定婚禮日期
+    const weddingDate = new Date("2025-10-25T12:00:00").getTime();
+
+    function updateCountdown() {
+      const now = new Date().getTime();
+      const distance = weddingDate - now;
+
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+      document.getElementById("days").innerText = days;
+      document.getElementById("hours").innerText = hours;
+      document.getElementById("minutes").innerText = minutes;
+      document.getElementById("seconds").innerText = seconds;
+
+      if (distance < 0) {
+        document.querySelector(".scroll").innerHTML = "<h1>任務開始！</h1>";
+      }
+    }
+
+    setInterval(updateCountdown, 1000);
+  </script>
+</body>
+</html>
